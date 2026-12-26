@@ -58,6 +58,7 @@ Si algún día necesitas entrar desde fuera, la vía recomendada es una **VPN** 
   - 💔 a los 42 días y un corazón roto adicional cada 10 días;
   - solo se muestra la **siguiente** marca, y únicamente **dos días antes** de su fecha;
   - la señal se puede marcar con la fecha de hoy (por defecto) o con un día pasado;
+  - la administración puede **cambiar la fecha de la última señal** o **borrarla** desde Ajustes para corregir el ciclo;
   - sin leyenda ni pistas: no se anuncia qué icono saldrá ni cuándo.
 - **Dos perfiles con PIN**: usuario normal (calendario, estudio y fecha del examen) y administración (ajustes, señales y API).
 - **Planificación manual**: reserva un repaso en cualquier día futuro sin registrar un estudio.
@@ -355,6 +356,8 @@ El diseño es deliberadamente discreto: no hay leyenda de emojis, ni se anuncia 
 
 Al marcar una señal desde **Dejar señal** / **Marcar señal** se abre un diálogo con la fecha: viene con **hoy** por defecto, pero puedes indicar un día pasado para apuntar una señal que olvidaste registrar. Nunca se admite una fecha futura. El ciclo se reinicia desde esa fecha; si ya existía una señal posterior, la nueva se añade al calendario pero no reinicia el ciclo.
 
+En **Ajustes → Señal de vida**, la administración puede además **Cambiar fecha** de la última señal (a hoy o a un día pasado, nunca anterior a la señal anterior) o **Borrar última** señal. Al hacerlo, el ciclo y las marcas del calendario se recalculan solos desde la nueva última señal, o desde la anterior si se borra.
+
 ---
 
 ## API externa: señal de constancia
@@ -463,6 +466,8 @@ Todas las rutas, salvo `/api/auth`, `/api/session`, `/api/health` y `/api/signal
 | `GET` | `/api/settings` | usuario | Ajustes básicos; el administrador recibe además API, intervalos y señal. |
 | `PUT` | `/api/settings` | usuario | Guarda la fecha de examen (el máximo diario solo lo cambia el administrador). |
 | `POST` | `/api/signals` | **admin** | Marca la señal (`date` opcional: hoy o pasada, nunca futura). |
+| `PATCH` | `/api/signals/last` | **admin** | Cambia la fecha de la última señal (hoy o pasada, nunca anterior a la señal anterior). |
+| `DELETE` | `/api/signals/last` | **admin** | Borra la última señal y recalcula el ciclo desde la anterior. |
 | `GET` | `/api/export?format=json\|csv` | usuario | Copia JSON completa o CSV de datos (repasos y señales). |
 | `POST` | `/api/reset` | **admin** | Vacía los datos de estudio (`keep_settings` conserva examen y máximo diario). |
 | `POST` | `/api/restore` | **admin** | Restaura una copia (mismo formato que la exportación JSON). Reemplaza todo. |

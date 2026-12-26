@@ -387,6 +387,66 @@
   </form>
 </dialog>
 
+<!-- ================= MODAL: EDITAR SEÑAL ======================= -->
+<dialog class="modal modal-sm" id="signalEditDialog" aria-labelledby="signalEditTitle">
+  <form class="modal-card" id="signalEditForm" method="dialog">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">Constancia</p>
+        <h2 id="signalEditTitle">Cambiar fecha de la señal</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close="signalEditDialog" aria-label="Cerrar">
+        <svg class="icon"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="signalEditDate">Nueva fecha de la última señal</label>
+        <input class="input input-date" id="signalEditDate" type="date" required>
+        <p class="hint" id="signalEditHint">Elige hoy o un día pasado. El ciclo de marcas se recalcula desde esa fecha.</p>
+      </div>
+      <p class="form-error" id="signalEditError" role="alert"></p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-ghost" data-close="signalEditDialog">Cancelar</button>
+      <button type="submit" class="btn btn-primary" id="signalEditSubmit">
+        <svg class="icon"><use href="#i-check"></use></svg>
+        <span>Guardar fecha</span>
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ================= MODAL: BORRAR ÚLTIMA SEÑAL ================ -->
+<dialog class="modal modal-sm" id="signalDeleteDialog" aria-labelledby="signalDeleteTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="collision-heading">
+        <span class="collision-icon is-danger"><svg class="icon"><use href="#i-trash"></use></svg></span>
+        <div>
+          <p class="eyebrow">Constancia</p>
+          <h2 id="signalDeleteTitle">Borrar última señal</h2>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" data-close="signalDeleteDialog" aria-label="Cerrar">
+        <svg class="icon"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="muted" id="signalDeleteIntro"></p>
+      <p class="hint">Solo se borra la última señal. Si queda alguna anterior, el ciclo continúa desde ella.</p>
+      <p class="form-error" id="signalDeleteError" role="alert"></p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-ghost" data-close="signalDeleteDialog">Cancelar</button>
+      <button type="button" class="btn btn-danger" id="signalDeleteConfirm">
+        <svg class="icon"><use href="#i-trash"></use></svg>
+        <span>Borrar señal</span>
+      </button>
+    </div>
+  </div>
+</dialog>
+
 <!-- ====================== MODAL: MOVER ========================= -->
 <dialog class="modal modal-sm" id="moveDialog" aria-labelledby="moveTitle">
   <form class="modal-card" id="moveForm" method="dialog">

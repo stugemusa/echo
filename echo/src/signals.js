@@ -157,6 +157,45 @@ function addSignal(db, { date, source = 'external', note = null }) {
   };
 }
 
+function getLastSignal(db) {
+  return (
+    db
+      .prepare('SELECT id, date, received_at, source, note FROM signals ORDER BY date DESC, id DESC LIMIT 1')
+      .get() || null
+  );
+}
+
+function getPreviousSignal(db, lastId) {
+  return (
+    db
+      .prepare('SELECT id, date, received_at, source, note FROM signals WHERE id <> ? ORDER BY date DESC, id DESC LIMIT 1')
+      .get(lastId) || null
+  );
+}
+
+function updateLastSignalDate(db, date) {
+  const last = getLastSignal(db);
+  if (!last) return null;
+  db.prepare('UPDATE signals SET date = ? WHERE id = ?').run(date, last.id);
+  return {
+    id: last.id,
+    previousDate: last.date,
+    date,
+    state: signalState(db),
+  };
+}
+
+function deleteLastSignal(db) {
+  const last = getLastSignal(db);
+  if (!last) return null;
+  db.prepare('DELETE FROM signals WHERE id = ?').run(last.id);
+  return {
+    id: last.id,
+    date: last.date,
+    state: signalState(db),
+  };
+}
+
 module.exports = {
   FIRST_OFFSET,
   VISIBILITY_DAYS,
@@ -164,4 +203,8 @@ module.exports = {
   getSignalMarks,
   signalState,
   addSignal,
+  getLastSignal,
+  getPreviousSignal,
+  updateLastSignalDate,
+  deleteLastSignal,
 };

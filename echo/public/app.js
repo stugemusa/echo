@@ -2184,8 +2184,13 @@
         </div>
         <div class="settings-actions">
           <button type="button" class="btn btn-soft" data-action="mark-signal"><svg class="icon icon-sm"><use href="#i-heart"></use></svg> Marcar señal</button>
+          ${signal?.last ? `
+            <button type="button" class="btn btn-ghost" data-action="edit-signal"><svg class="icon icon-sm"><use href="#i-calendar"></use></svg> Cambiar fecha</button>
+            <button type="button" class="btn btn-ghost" data-action="delete-signal"><svg class="icon icon-sm"><use href="#i-trash"></use></svg> Borrar última</button>
+          ` : ''}
         </div>
         <p class="hint">❤️ el día de la señal · 😢 +14 días · 😭 +28 días · 💔 +42 días y un corazón roto más cada 10 días. Cada marca aparece en el calendario dos días antes de su fecha y se queda una vez alcanzada; el ciclo se reinicia con una nueva señal.</p>
+        <p class="hint">Solo la administración puede corregir la fecha o borrar la última señal para ajustar el ciclo sin marcar otra.</p>
       </section>
     `;
 
@@ -2754,6 +2759,107 @@ automation:
     }
   }
 
+  async function refreshAfterSignalMutation() {
+    state.settingsDirty = true;
+    await refreshData({ silent: true });
+    if (state.view === 'settings') {
+      await loadSettings(true);
+      renderSettings();
+    }
+  }
+
+  function openSignalEdit() {
+    if (!isAdmin()) return;
+    const signal = state.settings?.signal || state.overview?.signal;
+    if (!signal?.last) {
+      toast('No hay ninguna señal registrada.', 'amber');
+      return;
+    }
+    const today = todayISO();
+    $('#signalEditDate').value = signal.last.date;
+    $('#signalEditDate').max = today;
+    $('#signalEditHint').textContent = `Última señal: ${formatMediumDate(signal.last.date)}. Elige hoy o un día pasado; el ciclo se recalcula desde esa fecha.`;
+    $('#signalEditError').textContent = '';
+    showDialog($('#signalEditDialog'));
+  }
+
+  async function submitSignalEdit(event) {
+    event.preventDefault();
+    if (!isAdmin()) return;
+    const button = $('#signalEditSubmit');
+    const errorBox = $('#signalEditError');
+    errorBox.textContent = '';
+    const date = $('#signalEditDate').value;
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      errorBox.textContent = 'Indica una fecha válida.';
+      return;
+    }
+    if (date > todayISO()) {
+      errorBox.textContent = 'No puedes poner una señal en el futuro.';
+      return;
+    }
+
+    setBusy(button, true);
+    try {
+      const result = await api('/api/signals/last', { method: 'PATCH', body: { date } });
+      closeDialog($('#signalEditDialog'));
+      toast(
+        result?.previousDate === result?.date
+          ? `La última señal ya estaba en el ${formatMediumDate(result.date)}.`
+          : `Última señal movida al ${formatMediumDate(result.date)}. El ciclo se ha recalculado.`
+      );
+      await refreshAfterSignalMutation();
+    } catch (error) {
+      errorBox.textContent = error.message;
+      if (error.status === 0) toast(error.message, 'error');
+    } finally {
+      setBusy(button, false);
+    }
+  }
+
+  function openSignalDelete() {
+    if (!isAdmin()) return;
+    const signal = state.settings?.signal || state.overview?.signal;
+    if (!signal?.last) {
+      toast('No hay ninguna señal registrada.', 'amber');
+      return;
+    }
+    $('#signalDeleteIntro').textContent = `Se borrará la última señal, del ${formatMediumDate(signal.last.date)}.`;
+    $('#signalDeleteError').textContent = '';
+    showDialog($('#signalDeleteDialog'));
+  }
+
+  async function confirmSignalDelete() {
+    if (!isAdmin()) return;
+    const button = $('#signalDeleteConfirm');
+    const errorBox = $('#signalDeleteError');
+    errorBox.textContent = '';
+    setBusy(button, true);
+    try {
+      const result = await api('/api/signals/last', { method: 'DELETE' });
+      closeDialog($('#signalDeleteDialog'));
+      const remaining = result?.state?.last;
+      toast(
+        remaining
+          ? `Última señal borrada. El ciclo continúa desde el ${formatMediumDate(remaining.date)}.`
+          : 'Última señal borrada. No quedan señales.'
+      );
+      await refreshAfterSignalMutation();
+    } catch (error) {
+      if (error.status === 404) {
+        closeDialog($('#signalDeleteDialog'));
+        toast('No hay ninguna señal que borrar.', 'amber');
+        await refreshAfterSignalMutation().catch(() => {});
+        return;
+      }
+      errorBox.textContent = error.message;
+      if (error.status === 0) toast(error.message, 'error');
+    } finally {
+      setBusy(button, false);
+    }
+  }
+
   async function logout() {
     try {
       await api('/api/logout', { method: 'POST' });
@@ -3048,6 +3154,8 @@ automation:
 
     // Marcar señal
     $('#signalForm').addEventListener('submit', submitSignal);
+    $('#signalEditForm').addEventListener('submit', submitSignalEdit);
+    $('#signalDeleteConfirm').addEventListener('click', confirmSignalDelete);
 
     // Mover repaso
     $('#moveForm').addEventListener('submit', submitMove);
@@ -3188,6 +3296,12 @@ automation:
         break;
       case 'mark-signal':
         markSignal(element);
+        break;
+      case 'edit-signal':
+        openSignalEdit();
+        break;
+      case 'delete-signal':
+        openSignalDelete();
         break;
       case 'logout':
         logout();

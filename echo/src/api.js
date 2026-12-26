@@ -26,7 +26,15 @@ const {
   findSlot,
   occupancyCount,
 } = require('./scheduler');
-const { getSignalMarks, signalState, addSignal } = require('./signals');
+const {
+  getSignalMarks,
+  signalState,
+  addSignal,
+  getLastSignal,
+  getPreviousSignal,
+  updateLastSignalDate,
+  deleteLastSignal,
+} = require('./signals');
 
 const router = express.Router();
 
@@ -942,6 +950,47 @@ router.post('/signals', auth.requireAdmin, (req, res) => {
     note: req.body?.note ? String(req.body.note) : null,
   });
   res.json({ ok: true, date: result.date, state: result.state });
+});
+
+router.patch('/signals/last', auth.requireAdmin, (req, res) => {
+  const last = getLastSignal(db);
+  if (!last) {
+    return res.status(404).json({ error: 'not_found', message: 'No hay ninguna señal registrada.' });
+  }
+  const date = String(req.body?.date || '').trim();
+  if (!isValidISO(date)) {
+    return res.status(400).json({ error: 'invalid_date', message: 'Fecha no válida.' });
+  }
+  if (date > todayISO()) {
+    return res.status(400).json({ error: 'future_date', message: 'No se puede poner una señal en el futuro.' });
+  }
+  const previous = getPreviousSignal(db, last.id);
+  if (previous && date < previous.date) {
+    return res.status(400).json({
+      error: 'before_previous',
+      message: `La fecha no puede ser anterior a la señal anterior (${previous.date}).`,
+    });
+  }
+
+  const result = updateLastSignalDate(db, date);
+  res.json({
+    ok: true,
+    date: result.date,
+    previousDate: result.previousDate,
+    state: result.state,
+  });
+});
+
+router.delete('/signals/last', auth.requireAdmin, (req, res) => {
+  const result = deleteLastSignal(db);
+  if (!result) {
+    return res.status(404).json({ error: 'not_found', message: 'No hay ninguna señal registrada.' });
+  }
+  res.json({
+    ok: true,
+    deleted: { id: result.id, date: result.date },
+    state: result.state,
+  });
 });
 
 router.get('/export', (req, res) => {

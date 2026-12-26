@@ -116,6 +116,10 @@ diálogo: hoy por defecto, o un día pasado. Nunca se admite una fecha futura. E
 ciclo se reinicia desde esa fecha; si ya había una señal posterior, la nueva se
 añade al calendario pero no reinicia el ciclo.
 
+En **Ajustes → Señal de vida**, la administración puede **Cambiar fecha** de la
+última señal (hoy o pasada, nunca anterior a la anterior) o **Borrar última**. El
+ciclo se recalcula desde la nueva última señal, o desde la anterior si se borra.
+
 ## API externa
 
 ```bash
