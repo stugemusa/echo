@@ -596,9 +596,9 @@
     const days = Math.max(0, signal.daysSince || 0);
     let tier = 'early';
     if (days === 0) tier = 'today';
-    else if (days <= 3) tier = 'early';
-    else if (days <= 13) tier = 'mid';
-    else if (days <= 34) tier = 'late';
+    else if (days <= 6) tier = 'early';
+    else if (days <= 26) tier = 'mid';
+    else if (days <= 68) tier = 'late';
     else tier = 'overdue';
     const list = SIGNAL_NUDGES[tier];
     return list[days % list.length].replace('{d}', days);
@@ -2185,7 +2185,7 @@
         <div class="settings-actions">
           <button type="button" class="btn btn-soft" data-action="mark-signal"><svg class="icon icon-sm"><use href="#i-heart"></use></svg> Marcar señal</button>
         </div>
-        <p class="hint">❤️ el día de la señal · 😢 +7 días · 😭 +14 días · 💔 +21 días y un corazón roto más cada 5 días. Cada marca aparece en el calendario dos días antes de su fecha y se queda una vez alcanzada; el ciclo se reinicia con una nueva señal.</p>
+        <p class="hint">❤️ el día de la señal · 😢 +14 días · 😭 +28 días · 💔 +42 días y un corazón roto más cada 10 días. Cada marca aparece en el calendario dos días antes de su fecha y se queda una vez alcanzada; el ciclo se reinicia con una nueva señal.</p>
       </section>
     `;
 

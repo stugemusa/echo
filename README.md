@@ -53,9 +53,9 @@ Si algún día necesitas entrar desde fuera, la vía recomendada es una **VPN** 
 - **Cierre de sesión** disponible en la barra superior para cualquier perfil.
 - **Señales de constancia** con emojis en el calendario:
   - ❤️ el día que se recibe una señal;
-  - 😢 a los 7 días sin señal;
-  - 😭 a los 14 días;
-  - 💔 a los 21 días y un corazón roto adicional cada 5 días;
+  - 😢 a los 14 días sin señal;
+  - 😭 a los 28 días;
+  - 💔 a los 42 días y un corazón roto adicional cada 10 días;
   - solo se muestra la **siguiente** marca, y únicamente **dos días antes** de su fecha;
   - la señal se puede marcar con la fecha de hoy (por defecto) o con un día pasado;
   - sin leyenda ni pistas: no se anuncia qué icono saldrá ni cuándo.
@@ -349,7 +349,7 @@ Las señales **no se planifican con antelación** como los repasos. A partir de 
 - las marcas ya alcanzadas (😢, 😭, 💔…) se mantienen visibles como historial;
 - una nueva señal reinicia el ciclo y vuelve a dibujar ❤️.
 
-Ejemplo: si hoy hay señal y la siguiente marca toca a los 7 días, el icono 😢 aparecerá el día 5 **en la casilla del día 7** y se quedará a partir de ahí. Hasta entonces, el calendario solo muestra el corazón de hoy.
+Ejemplo: si hoy hay señal y la siguiente marca toca a los 14 días, el icono 😢 aparecerá el día 12 **en la casilla del día 14** y se quedará a partir de ahí. Hasta entonces, el calendario solo muestra el corazón de hoy.
 
 El diseño es deliberadamente discreto: no hay leyenda de emojis, ni se anuncia cuándo aparecerá la próxima marca o con qué icono, para que la sorpresa forme parte del recordatorio. El aviso del calendario y la nota al pie solo indican **cuánto tiempo ha pasado** desde la última señal, con mensajes variados que se vuelven menos sutiles conforme pasa el tiempo (y solo la administración puede dejar la señal desde ahí).
 
@@ -426,12 +426,12 @@ A partir de la **última señal**:
 | Día | Emoji |
 | --- | --- |
 | Día de la señal | ❤️ |
-| +7 días sin señal | 😢 |
-| +14 días sin señal | 😭 |
-| +21 días sin señal | 💔 |
-| +26 días sin señal | 💔💔 |
-| +31 días sin señal | 💔💔💔 |
-| … cada 5 días | un 💔 más |
+| +14 días sin señal | 😢 |
+| +28 días sin señal | 😭 |
+| +42 días sin señal | 💔 |
+| +52 días sin señal | 💔💔 |
+| +62 días sin señal | 💔💔💔 |
+| … cada 10 días | un 💔 más |
 
 > **Visibilidad:** cada marca aparece en el calendario **dos días antes** de su fecha y se queda a partir de entonces. Nunca se muestran varias marcas futuras a la vez: solo la siguiente.
 

@@ -106,8 +106,8 @@ Cualquier perfil puede cerrar sesión desde el icono de salida de la barra super
 
 Las señales no se planifican con antelación. Desde la última señal, el calendario
 solo muestra **la siguiente marca** y solo **dos días antes** de su fecha; las
-marcas ya alcanzadas se mantienen. Cadencia: ❤️ el día de la señal, 😢 +7, 😭 +14,
-💔 +21 y un corazón roto más cada 5 días. Una nueva señal reinicia el ciclo.
+marcas ya alcanzadas se mantienen. Cadencia: ❤️ el día de la señal, 😢 +14, 😭 +28,
+💔 +42 y un corazón roto más cada 10 días. Una nueva señal reinicia el ciclo.
 
 No hay leyenda ni aviso del próximo icono: el diseño es discreto a propósito.
 
