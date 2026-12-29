@@ -11,8 +11,8 @@ const { addDays, diffDays, todayISO } = require('./dates');
  * permanecen visibles. El ciclo se reinicia con cada nueva señal.
  *
  * Cadencia desde la última señal:
- *   +14 😢
- *   +28 😭
+ *   +14 😔
+ *   +28 😢
  *   +42 💔, +52 💔💔, +62 💔💔💔… (un corazón roto más cada 10 días)
  */
 const FIRST_OFFSET = 14;
@@ -24,8 +24,8 @@ const LAST_OFFSET = 1440;
 const VISIBILITY_DAYS = 2;
 
 function symbolForOffset(offset) {
-  if (offset === FIRST_OFFSET) return '😢';
-  if (offset === SECOND_OFFSET) return '😭';
+  if (offset === FIRST_OFFSET) return '😔';
+  if (offset === SECOND_OFFSET) return '😢';
   const repeats = Math.floor((offset - BROKEN_OFFSET) / BROKEN_STEP) + 1;
   return '💔'.repeat(Math.min(Math.max(repeats, 1), MAX_BROKEN));
 }

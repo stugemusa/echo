@@ -2189,7 +2189,7 @@
             <button type="button" class="btn btn-ghost" data-action="delete-signal"><svg class="icon icon-sm"><use href="#i-trash"></use></svg> Borrar última</button>
           ` : ''}
         </div>
-        <p class="hint">❤️ el día de la señal · 😢 +14 días · 😭 +28 días · 💔 +42 días y un corazón roto más cada 10 días. Cada marca aparece en el calendario dos días antes de su fecha y se queda una vez alcanzada; el ciclo se reinicia con una nueva señal.</p>
+        <p class="hint">❤️ el día de la señal · 😔 +14 días · 😢 +28 días · 💔 +42 días y un corazón roto más cada 10 días. Cada marca aparece en el calendario dos días antes de su fecha y se queda una vez alcanzada; el ciclo se reinicia con una nueva señal.</p>
         <p class="hint">Solo la administración puede corregir la fecha o borrar la última señal para ajustar el ciclo sin marcar otra.</p>
       </section>
     `;
